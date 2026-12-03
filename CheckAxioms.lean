@@ -1,0 +1,13 @@
+import HypercubeEdgeC6
+
+#print axioms HypercubeEdgeC6.closed_walk_even_count
+#print axioms HypercubeEdgeC6.closed_walk6_at_most_three_dirs
+#print axioms HypercubeEdgeC6.opposite_face_pigeonhole
+#print axioms HypercubeEdgeC6.q4_pigeonhole_two_tier
+#print axioms HypercubeEdgeC6.non_opposite_degree_le
+#print axioms HypercubeEdgeC6.gram_quad_nonneg
+#print axioms HypercubeEdgeC6.avg_le_of_pointwise_le
+#print axioms HypercubeEdgeC6.per_face_q2_envelope
+#print axioms HypercubeEdgeC6.two_tier_q4_master_bound
+#print axioms HypercubeEdgeC6.two_tier_universal_q4_bound
+#print axioms HypercubeEdgeC6.certified_record_comparisons

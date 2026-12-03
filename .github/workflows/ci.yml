@@ -1,0 +1,61 @@
+name: Verify Hypercube Edge Turán C_6 Full-Q4 Certificate & Lean 4 Proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  zero-float-verification:
+    name: Pure-Stdlib Zero-Float Exact Rational & Cross-Invariance Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run AST-Audited Zero-Float Exact Rational Verifier
+        run: python3 verify/verify_zero_float.py
+
+      - name: Run Independent Zero-Float Cross-Verifier & Case-1 Completeness Audit
+        run: python3 verify/verify_cross_and_invariance.py
+
+  lean4-formalization:
+    name: Lean 4.31.0 Structural Formalization & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.31.0
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: true
+          build: false
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Build HypercubeEdgeC6 library
+        run: lake build
+
+      - name: Verify Zero Sorry / Admit / Native Decide & Standard Axioms Only
+        run: |
+          if grep -rnE '\b(sorry|admit|native_decide)\b' HypercubeEdgeC6 HypercubeEdgeC6.lean CheckAxioms.lean; then
+            echo "Forbidden tactic/placeholder found!"
+            exit 1
+          fi
+          lake env lean CheckAxioms.lean | tee axioms.out
+          if grep -q "sorryAx" axioms.out; then
+            echo "sorryAx detected!"
+            exit 1
+          fi
+          if grep -q "Lean.ofReduceBool" axioms.out; then
+            echo "Lean.ofReduceBool detected!"
+            exit 1
+          fi

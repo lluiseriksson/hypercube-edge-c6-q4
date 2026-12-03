@@ -1,0 +1,12 @@
+.lake/
+__pycache__/
+*.pyc
+*.pyo
+*.npz
+*.npy
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+.DS_Store
